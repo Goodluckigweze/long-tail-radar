@@ -1,183 +1,194 @@
 LONG TAIL RADAR
 Solana long-tail pool brief — what is moving, why it scored, what the risk is
 Date: Thursday, 03 December 2026
-Run time: 11:33 UTC
+Run time: 19:16 UTC
 Data by Coingecko API
 
 ────────────────────────────────────────────────────────────────
 MARKET PULSE
 ────────────────────────────────────────────────────────────────
-Pools swept: 60 unique Solana pools
-  - trending: 20, top volume: 20, new pools: 20
-Pools scored: 22
-Pools below the floors (liquidity < $5,000 or 24h volume < $1,000): 35
-Majors pools above the floors (SOL / stables / wrapped majors): 3
+Pools swept: 70 unique Solana pools
+  - trending: 20, top volume: 20, new pools: 20, megafilter: 20
+Pools scored: 31
+Pools below the floors (liquidity < $5,000 or 24h volume < $1,000): 28
+Majors pools above the floors (SOL / stables / wrapped majors): 11
   Counted as market context only — the radar ranks the long tail, not majors.
-Combined 24h volume across scored pools: $117,984,571
-Median liquidity across scored pools: $241,506
-Scored pools created in the last 24h: 4
+Combined 24h volume across scored pools: $246,336,774
+Median liquidity across scored pools: $185,241
+Scored pools created in the last 24h: 8
 
 ────────────────────────────────────────────────────────────────
 TOP CANDIDATES
 ────────────────────────────────────────────────────────────────
 1. Quantum Inu / SOL — PumpSwap
-Score: 84 / 100 (attention score, not a buy signal)
-Price: $0.001923
-Liquidity: $146,934
-Volume 24h: $2,804,828
-Volume anomaly: 766.3x its own recent baseline (hourly OHLCV)
-Momentum: +1065.3% in 24h, +45.9% in 1h
-Flow: buys are 54% of 24h transactions (20,328 buys / 17,176 sells)
-Unique traders 24h: 5,955
-Pool age: 1327 hours
+Score: 85 / 100 (attention score, not a buy signal)
+Price: $0.001939
+Liquidity: $154,138
+Volume 24h: $4,182,317
+Volume anomaly: 316.0x its own recent baseline (hourly OHLCV)
+Momentum: +1118.1% in 24h, +1.3% in 1h
+Flow: buys are 54% of 24h transactions (31,669 buys / 26,639 sells)
+Unique traders 24h: 9,487
+Holders: top wallet 3.8% of supply, top 10 hold 20.2% (CoinGecko top-holders read)
+Pool age: 1334 hours
 Why it scored:
-  - Volume running 766.3x its own recent baseline
-  - Liquidity $146,934 — deep for the long tail
-  - Momentum +431% weighted across 1h / 6h / 24h
-  - 5,955 unique traders in 24h
+  - Volume running 316.0x its own recent baseline
+  - Liquidity $154,138 — deep for the long tail
+  - Momentum +366% weighted across 1h / 6h / 24h
+  - 9,487 unique traders in 24h
 Score parts: liquidity 18, volume anomaly 30, momentum 25, activity 19, risk penalty -8
 Risk flags:
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 19x the pool
+  ! VOLUME DWARFS LIQUIDITY — 24h volume is 27x the pool
 Pool address: cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn
 Token address: 8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ
 
-2. TROLL / SOL — PumpSwap
+2. Zcash / USDC — Orca
 Score: 78 / 100 (attention score, not a buy signal)
-Price: $0.0200
-Liquidity: $1,683,981
-Volume 24h: $1,176,530
-Volume anomaly: 9.4x its own recent baseline (hourly OHLCV)
-Momentum: -12.0% in 24h, +0.1% in 1h
-Flow: buys are 48% of 24h transactions (1,871 buys / 1,996 sells)
-Unique traders 24h: 859
-Pool age: 14201 hours
+Price: $930.05
+Liquidity: $4,466,173
+Volume 24h: $23,230,475
+Volume anomaly: 10.4x its own recent baseline (hourly OHLCV)
+Momentum: +18.0% in 24h, +7.6% in 1h
+Flow: buys are 53% of 24h transactions (29,220 buys / 26,241 sells)
+Unique traders 24h: 2,689
+Holders: top wallet 7.2% of supply, top 10 hold 36.0% (CoinGecko top-holders read)
+Pool age: 5203 hours
 Why it scored:
-  - Volume running 9.4x its own recent baseline
-  - Liquidity $1,683,981 — deep for the long tail
-  - 859 unique traders in 24h
-Score parts: liquidity 25, volume anomaly 30, momentum 4, activity 19, no risk penalty
-Risk flags: none
-Pool address: 4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama
-Token address: 5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2
+  - Volume running 10.4x its own recent baseline
+  - Liquidity $4,466,173 — deep for the long tail
+  - Momentum +22% weighted across 1h / 6h / 24h
+  - 2,689 unique traders in 24h
+Score parts: liquidity 25, volume anomaly 30, momentum 9, activity 20, risk penalty -6
+Risk flags:
+  ! HOLDER CONCENTRATION — top 10 wallets hold 36% of supply
+Pool address: GTHKH8s82ZR8GTSFZ1dUu6wfdxhy59wpMShxzG5zjiPm
+Token address: A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS
 
-3. pqc.market / SOL — PumpSwap
-Score: 74 / 100 (attention score, not a buy signal)
-Price: $0.000539
-Liquidity: $80,379
-Volume 24h: $1,994,733
-Volume anomaly: 332.8x its own recent baseline (hourly OHLCV)
-Momentum: +1547.2% in 24h, +41.2% in 1h
-Flow: buys are 57% of 24h transactions (13,973 buys / 10,466 sells)
-Unique traders 24h: 4,113
-Pool age: 1353 hours
+3. Zcash / SOL — Orca
+Score: 78 / 100 (attention score, not a buy signal)
+Price: $929.76
+Liquidity: $2,485,663
+Volume 24h: $16,276,277
+Volume anomaly: 16.4x its own recent baseline (hourly OHLCV)
+Momentum: +17.9% in 24h, +7.8% in 1h
+Flow: buys are 53% of 24h transactions (33,024 buys / 29,002 sells)
+Unique traders 24h: 6,716
+Holders: top wallet 7.2% of supply, top 10 hold 36.0% (CoinGecko top-holders read)
+Pool age: 5009 hours
 Why it scored:
-  - Volume running 332.8x its own recent baseline
-  - Momentum +459% weighted across 1h / 6h / 24h
-  - 4,113 unique traders in 24h
+  - Volume running 16.4x its own recent baseline
+  - Liquidity $2,485,663 — deep for the long tail
+  - Momentum +22% weighted across 1h / 6h / 24h
+  - 6,716 unique traders in 24h
+Score parts: liquidity 25, volume anomaly 30, momentum 9, activity 19, risk penalty -6
+Risk flags:
+  ! HOLDER CONCENTRATION — top 10 wallets hold 36% of supply
+Pool address: 2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C
+Token address: A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS
+
+4. pqc.market / SOL — PumpSwap
+Score: 74 / 100 (attention score, not a buy signal)
+Price: $0.000533
+Liquidity: $83,318
+Volume 24h: $2,888,635
+Volume anomaly: 113.2x its own recent baseline (hourly OHLCV)
+Momentum: +1080.7% in 24h, -11.9% in 1h
+Flow: buys are 57% of 24h transactions (21,503 buys / 16,269 sells)
+Unique traders 24h: 6,149
+Holders: top wallet 8.4% of supply, top 10 hold 26.9% (CoinGecko top-holders read)
+Pool age: 1361 hours
+Why it scored:
+  - Volume running 113.2x its own recent baseline
+  - Momentum +356% weighted across 1h / 6h / 24h
+  - 6,149 unique traders in 24h
 Score parts: liquidity 16, volume anomaly 30, momentum 25, activity 19, risk penalty -16
 Risk flags:
-  ! LOW LIQUIDITY — $80,379 in the pool
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 25x the pool
+  ! LOW LIQUIDITY — $83,318 in the pool
+  ! VOLUME DWARFS LIQUIDITY — 24h volume is 35x the pool
 Pool address: 6qUUCwD9fyRafora8XVmdApQBxCkbUiZTMkcYD47rWsS
 Token address: 7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh
 
-4. Claudia / SOL — PumpSwap
-Score: 71 / 100 (attention score, not a buy signal)
-Price: $0.009769
-Liquidity: $460,510
-Volume 24h: $2,848,699
-Volume anomaly: 4.0x its own recent baseline (hourly OHLCV)
-Momentum: -35.0% in 24h, -1.5% in 1h
-Flow: buys are 52% of 24h transactions (11,544 buys / 10,741 sells)
-Unique traders 24h: 4,610
-Pool age: 1378 hours
+5. BB84 / SOL — Raydium
+Score: 65 / 100 (attention score, not a buy signal)
+Price: $0.000233
+Liquidity: $41,484
+Volume 24h: $99,001
+Volume anomaly: 34.6x its own recent baseline (hourly OHLCV)
+Momentum: +256.0% in 24h, +1.9% in 1h
+Flow: buys are 71% of 24h transactions (1,783 buys / 713 sells)
+Unique traders 24h: 1,941
+Holders: top wallet 11.6% of supply, top 10 hold 71.9% (CoinGecko top-holders read)
+Pool age: 627 hours
 Why it scored:
-  - Volume running 4.0x its own recent baseline
-  - Liquidity $460,510 — deep for the long tail
-  - Momentum -16% weighted across 1h / 6h / 24h
-  - 4,610 unique traders in 24h
-Score parts: liquidity 22, volume anomaly 23, momentum 7, activity 20, no risk penalty
-Risk flags: none
-Pool address: Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr
-Token address: 2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM
+  - Volume running 34.6x its own recent baseline
+  - Momentum +90% weighted across 1h / 6h / 24h
+  - 1,941 unique traders in 24h
+Score parts: liquidity 13, volume anomaly 30, momentum 25, activity 17, risk penalty -20
+Risk flags:
+  ! LOW LIQUIDITY — $41,484 in the pool
+  ! CONCENTRATED HOLDERS — top 10 wallets hold 72% of supply
+Pool address: JDr2NLW1FArFFxUGpz39xiz7mfWiVqZd8zgxWD4gHEry
+Token address: BB843oCDKgqZyQXiGfF5RAHF1ZYsEBQx8oxGq5dPZqHq
 
-5. Super Inu / NVDAx — Raydium
-Score: 70 / 100 (attention score, not a buy signal)
-Price: $0.0167
-Liquidity: $509,626
-Volume 24h: $1,577,482
-Volume anomaly: 4.9x its own recent baseline (hourly OHLCV)
-Momentum: -3.8% in 24h, -4.3% in 1h
-Flow: buys are 40% of 24h transactions (1,621 buys / 2,410 sells)
-Unique traders 24h: 1,514
-Pool age: 1748 hours
+6. pqc.market / SOL — PumpSwap
+Score: 60 / 100 (attention score, not a buy signal)
+Price: $0.000146
+Liquidity: $185,241
+Volume 24h: $14,056,890
+Volume anomaly: n/a — OHLCV history too short, proxy used in score
+Momentum: +308.7% in 24h, +27.4% in 1h
+Flow: buys are 56% of 24h transactions (12,950 buys / 10,117 sells)
+Unique traders 24h: 2,842
+Pool age: 3 hours
 Why it scored:
-  - Volume running 4.9x its own recent baseline
-  - Liquidity $509,626 — deep for the long tail
-  - 1,514 unique traders in 24h
-Score parts: liquidity 23, volume anomaly 29, momentum 0, activity 18, no risk penalty
+  - Liquidity $185,241 — deep for the long tail
+  - Momentum +252% weighted across 1h / 6h / 24h
+  - 2,842 unique traders in 24h
+Score parts: liquidity 19, volume anomaly 15, momentum 25, activity 19, risk penalty -18
+Risk flags:
+  ! BRAND NEW POOL — created 3h ago
+  ! VOLUME DWARFS LIQUIDITY — 24h volume is 76x the pool
+Pool address: 2Ugyd8QDJpAX2eJryQJzqDoK8YbgwAxATYkvrP1JmrYk
+Token address: DjtUKkBQ4kK3z21PtKTEXuD9srGeNguLa1PxXNiCS426
+
+7. Super Inu / NVDAx — Raydium
+Score: 59 / 100 (attention score, not a buy signal)
+Price: $0.0177
+Liquidity: $531,657
+Volume 24h: $1,831,986
+Volume anomaly: 3.0x its own recent baseline (hourly OHLCV)
+Momentum: +22.5% in 24h, -3.0% in 1h
+Flow: buys are 38% of 24h transactions (1,676 buys / 2,765 sells)
+Unique traders 24h: 1,579
+Pool age: 1756 hours
+Why it scored:
+  - Volume running 3.0x its own recent baseline
+  - Liquidity $531,657 — deep for the long tail
+  - 1,579 unique traders in 24h
+Score parts: liquidity 23, volume anomaly 15, momentum 3, activity 18, no risk penalty
 Risk flags: none
 Pool address: B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD
 Token address: DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP
 
-6. STONK / SOL — Meteora
-Score: 66 / 100 (attention score, not a buy signal)
-Price: $0.0534
-Liquidity: $519,588
-Volume 24h: $10,388,015
-Volume anomaly: 8.0x its own recent baseline (hourly OHLCV)
-Momentum: +12.7% in 24h, +2.2% in 1h
-Flow: buys are 50% of 24h transactions (56,546 buys / 55,744 sells)
-Unique traders 24h: 15,428
-Pool age: 2713 hours
+8. DogWifJob / SOL — PumpSwap
+Score: 58 / 100 (attention score, not a buy signal)
+Price: $0.005898
+Liquidity: $272,158
+Volume 24h: $1,592,858
+Volume anomaly: 1.9x its own recent baseline (hourly OHLCV)
+Momentum: +57.4% in 24h, +14.5% in 1h
+Flow: buys are 51% of 24h transactions (10,349 buys / 9,769 sells)
+Unique traders 24h: 1,069
+Pool age: 888 hours
 Why it scored:
-  - Volume running 8.0x its own recent baseline
-  - Liquidity $519,588 — deep for the long tail
-  - 15,428 unique traders in 24h
-Score parts: liquidity 23, volume anomaly 30, momentum 2, activity 20, risk penalty -8
-Risk flags:
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 20x the pool
-Pool address: zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX
-Token address: 6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx
-
-7. Anthropic - Backpack Securities / USDC — Meteora
-Score: 63 / 100 (attention score, not a buy signal)
-Price: $115.08
-Liquidity: $254,381
-Volume 24h: $24,393,738
-Volume anomaly: 13.2x its own recent baseline (hourly OHLCV)
-Momentum: +8.4% in 24h, -1.6% in 1h
-Flow: buys are 50% of 24h transactions (42,093 buys / 42,524 sells)
-Unique traders 24h: 7,129
-Pool age: 328 hours
-Why it scored:
-  - Volume running 13.2x its own recent baseline
-  - Liquidity $254,381 — deep for the long tail
-  - 7,129 unique traders in 24h
-Score parts: liquidity 20, volume anomaly 30, momentum 1, activity 20, risk penalty -8
-Risk flags:
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 96x the pool
-Pool address: FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt
-Token address: ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe
-
-8. Catecoin / SOL — PumpSwap
-Score: 61 / 100 (attention score, not a buy signal)
-Price: $0.0182
-Liquidity: $1,260,507
-Volume 24h: $1,000,654
-Volume anomaly: 2.8x its own recent baseline (hourly OHLCV)
-Momentum: -18.3% in 24h, -0.2% in 1h
-Flow: buys are 61% of 24h transactions (5,476 buys / 3,540 sells)
-Unique traders 24h: 2,344
-Pool age: 3115 hours
-Why it scored:
-  - Volume running 2.8x its own recent baseline
-  - Liquidity $1,260,507 — deep for the long tail
-  - 2,344 unique traders in 24h
-Score parts: liquidity 25, volume anomaly 13, momentum 5, activity 18, no risk penalty
+  - Volume running 1.9x its own recent baseline
+  - Liquidity $272,158 — deep for the long tail
+  - Momentum +27% weighted across 1h / 6h / 24h
+  - 1,069 unique traders in 24h
+Score parts: liquidity 20, volume anomaly 7, momentum 11, activity 20, no risk penalty
 Risk flags: none
-Pool address: HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3
-Token address: Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump
+Pool address: HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8
+Token address: 9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump
 
 
 ────────────────────────────────────────────────────────────────
@@ -185,38 +196,35 @@ RISK WATCH
 ────────────────────────────────────────────────────────────────
 Scored pools carrying two or more risk flags — visible, not hidden:
 
-Post-Quantum Cat / SOL — score 47 / 100
-  ! LOW LIQUIDITY — $42,071 in the pool
-  ! BRAND NEW POOL — created 8h ago
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 70x the pool
+Quantum Resistant Ledger / SOL — score 58 / 100
+  ! BRAND NEW POOL — created 2h ago
+  ! VOLUME DWARFS LIQUIDITY — 24h volume is 80x the pool
+Pool address: 2uXsNqPc6UcHg6V5q6EuDwKqWr49H31NX2ASxxwEhE1N
+
+Quantus / USDC — score 57 / 100
+  ! CONCENTRATED HOLDERS — top 10 wallets hold 79% of supply
+  ! WHALE WALLET — one wallet holds 59% of supply
+Pool address: EQp1nZgMJPkbvoYeCkrFpAUdhfzM65TvxtXdBc2BjGN5
+
+Post-Quantum Cat / SOL — score 45 / 100
+  ! LOW LIQUIDITY — $29,603 in the pool
+  ! BRAND NEW POOL — created 15h ago
+  ! VOLUME DWARFS LIQUIDITY — 24h volume is 115x the pool
 Pool address: ryQsNtFKjnEowjJvyBbBzpW79NzCizgpB98byEhHPEm
 
-Santa Claudia / SOL — score 47 / 100
-  ! LOW LIQUIDITY — $91,903 in the pool
-  ! BRAND NEW POOL — created 10h ago
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 23x the pool
-Pool address: DTa2dU78o4giffvDbNBavcQcBto9a5roAwiY5d8USDuo
-
-Jellykit / SOL — score 46 / 100
-  ! LOW LIQUIDITY — $35,983 in the pool
-  ! NEW POOL — created 28h ago
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 96x the pool
-  ! HARD DROP — price down 85% in 24h
-Pool address: uGJxymSRLaYrFMk2PKM4x9Q2oCFmYt3cKaQDvtcjwBU
-
-TERMINUSCOIN / SPCXx — score 45 / 100
-  ! LOW LIQUIDITY — $31,251 in the pool
-  ! BRAND NEW POOL — created 15h ago
-  ! VOLUME DWARFS LIQUIDITY — 24h volume is 68x the pool
-Pool address: 4a4WEZF5XQoRYBW7JDUcHiGUP4dhSBd5VrgWoTbg1fQB
+Quantum Accelerationism / SOL — score 45 / 100
+  ! LOW LIQUIDITY — $29,375 in the pool
+  ! BRAND NEW POOL — created 12h ago
+  ! VOLUME DWARFS LIQUIDITY — 24h volume is 54x the pool
+Pool address: 2EMkvytHzY1ixK3A2WFqzpQQjPVz9CV8EwbpixoYADiW
 
 
 ────────────────────────────────────────────────────────────────
 CROSS-CHECK — SOLANA RPC VS COINGECKO
 ────────────────────────────────────────────────────────────────
 Token checked: QI (8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ)
-CoinGecko total supply: 952,614,901.08
-Solana RPC getTokenSupply: 952,614,869.85
+CoinGecko total supply: 952,614,746.72
+Solana RPC getTokenSupply: 952,614,744.54
 RPC endpoint: https://api.mainnet-beta.solana.com
 Verdict: MATCH — RPC and CoinGecko agree within 0.000%
 
@@ -231,20 +239,24 @@ Momentum: up to 25. Weighted 1h / 6h / 24h price change, either direction.
 Activity: up to 20. Unique 24h traders on a log scale, adjusted
   down when flow is one-sided.
 Risk penalties: thin liquidity, brand-new pool, one-sided flow,
-  volume dwarfing liquidity, few traders, hard drops.
+  volume dwarfing liquidity, few traders, hard drops, and holder
+  concentration on keyed runs (top-10 wallets' share of supply).
 Every candidate prints its inputs and its flags. Nothing is hidden.
 
 ────────────────────────────────────────────────────────────────
 DATA NOTES AND LIMITS
 ────────────────────────────────────────────────────────────────
-API hosts that served this run: https://api.geckoterminal.com/api/v2
-Access mode: keyless. api.coingecko.com requires a key for these
-  onchain endpoints, so the same CoinGecko onchain dataset was read
-  through CoinGecko's public onchain host (GeckoTerminal).
-  Set COINGECKO_API_KEY to run against api.coingecko.com directly.
+API hosts that served this run: https://pro-api.coingecko.com/api/v3/onchain
+Access mode: API key from environment (COINGECKO_API_KEY).
+Keyed runs add a fourth sweep source, the megafilter endpoint
+  (Analyst plan), filtered only to the radar's own floors:
+  Solana pools with at least $5,000 reserve and $1,000 of 24h volume.
 Recent-trades flow uses the latest 300 trades per finalist pool.
-Holder concentration is not scored: the keyless tier does not
-  expose a reliable top-holder read for every token.
+Holder concentration: the top 6 finalists were read against
+  CoinGecko's top-holders endpoint (Analyst plan, Beta data).
+  Percentages are shares of total supply as returned. The largest
+  holder can be the pool itself or a program account, so read the
+  figures as a concentration signal, not proof of insider control.
 
 This brief is market monitoring, not financial advice.
 Scores rank attention. They are not buy signals and promise nothing.
