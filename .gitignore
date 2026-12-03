@@ -1,0 +1,12 @@
+# Secrets — never commit an API key. A leaked key disqualifies the entry.
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Agent output (sample briefs live in samples/)
+output/
