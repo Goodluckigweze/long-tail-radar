@@ -167,7 +167,7 @@ Liquidity: $1,260,507
 Volume 24h: $1,000,654
 Volume anomaly: 2.8x its own recent baseline (hourly OHLCV)
 Momentum: -18.3% in 24h, -0.2% in 1h
-Flow: buys are 57% of 24h transactions (5,476 buys / 3,540 sells)
+Flow: buys are 61% of 24h transactions (5,476 buys / 3,540 sells)
 Unique traders 24h: 2,344
 Pool age: 3115 hours
 Why it scored:
