@@ -63,10 +63,12 @@ to hold one.
 ### Sample output
 
 [`samples/sample_brief.md`](samples/sample_brief.md) is a genuine brief
-from a real keyless run on 3 December 2026 — 60 pools swept, 22 scored,
-top candidate Quantum Inu at 84/100 with its risk flag printed, and the
-Solana RPC cross-check verdict: MATCH. No figures are fabricated; re-run
-the agent and you get today's equivalent.
+from a real keyed run on 3 December 2026 — 70 pools swept across four
+sources including the megafilter, 31 scored, top candidate Quantum Inu
+at 85/100 with its risk flag and its holder read printed (top wallet
+3.8% of supply, top 10 at 20.2%), and the Solana RPC cross-check
+verdict: MATCH. No figures are fabricated; re-run the agent and you get
+today's equivalent.
 
 ## How CoinGecko API is used
 
@@ -81,6 +83,8 @@ source. The agent uses the **CoinGecko Onchain API**:
 | `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour` | Hourly history per candidate: the volume-anomaly baseline and OHLCV momentum |
 | `GET /onchain/networks/solana/pools/{pool}/trades` | Latest 300 trades per finalist: buy/sell flow in USD |
 | `GET /onchain/networks/solana/tokens/{token}` | Token data, including total supply for the cross-check |
+| `GET /onchain/pools/megafilter` | Keyed runs only (Analyst plan): a fourth sweep leg — every Solana pool above the radar's own floors, so active pools outside the three lists still get scored |
+| `GET /onchain/networks/solana/tokens/{token}/top_holders` | Keyed runs only (Analyst plan): holder concentration for the top 6 finalists, scored as a risk penalty |
 
 Access modes, stated plainly: `api.coingecko.com` requires an API key
 for these onchain endpoints (a keyless call returns 401). With
@@ -159,6 +163,9 @@ is a long-tail radar.
 - VOLUME DWARFS LIQUIDITY (24h volume > 8× the pool)
 - FEW TRADERS (< 50 unique traders in 24h)
 - HARD DROP (price down ≥ 50% in 24h)
+- CONCENTRATED HOLDERS (top 10 wallets ≥ 50% of supply, keyed runs)
+- HOLDER CONCENTRATION (top 10 wallets 35–50% of supply, keyed runs)
+- WHALE WALLET (one wallet ≥ 25% of supply, keyed runs)
 
 Each flag also subtracts penalty points, so a pool cannot top the list
 on a spike alone. Pools outside the top list carrying two or more flags
@@ -166,9 +173,12 @@ are named in the brief's RISK WATCH section.
 
 ### Known limits, stated honestly
 
-- Holder concentration is not scored: the keyless tier does not expose
-  a reliable top-holder read for every token. It is the first addition
-  planned on the Analyst plan.
+- Holder concentration is scored on keyed runs only, for the top 6
+  finalists: CoinGecko's top-holders endpoint needs an Analyst-plan
+  key, so keyless runs skip it and the brief's data notes say so. The
+  data is Beta, and the largest holder can be the pool itself or a
+  program account, so the brief prints the figures as a concentration
+  signal, not as proof of insider control.
 - The anomaly baseline is a median of hourly volumes; a pool that was
   dormant and then launches can show a very large multiple. That is
   the arithmetic working as documented, and the flags still apply.
