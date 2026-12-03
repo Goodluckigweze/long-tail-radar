@@ -6,7 +6,9 @@ Sweeps Solana DEX pools through the CoinGecko Onchain API, scores each
 candidate on liquidity, volume anomaly versus its own history, price
 momentum and trading activity, attaches explicit risk flags, cross-checks
 one figure against a public Solana RPC read, and publishes a dated,
-source-cited brief in a fixed house format.
+source-cited brief in a fixed house format. On keyed runs it also reads
+holder concentration for the finalists from CoinGecko's top-holders
+endpoint (Analyst plan and above) and scores it as a risk penalty.
 
 Read-only. No wallet, no transactions, no trading, no profit promises.
 The score is an attention score: it ranks what deserves a closer look,
@@ -229,6 +231,9 @@ class Pool:
         self.ohlcv_mom_24h: float | None = None
         self.recent_buy_share: float | None = None
         self.recent_trades: int = 0
+        self.holder_top1: float | None = None
+        self.holder_top10: float | None = None
+        self.holder_count_read: int = 0
 
         # Scoring output
         self.score: float = 0.0
@@ -308,6 +313,33 @@ def enrich_trades(client: CoinGeckoClient, pool: Pool) -> None:
         pool.recent_buy_share = buy_usd / (buy_usd + sell_usd)
 
 
+def enrich_holders(client: CoinGeckoClient, pool: Pool) -> None:
+    """Holder concentration from CoinGecko's top-holders read.
+
+    The endpoint is gated to Analyst plan and above, so keyless runs
+    skip it and the brief's data notes say so. Percentages are shares
+    of total supply exactly as returned. The largest holder can be the
+    pool itself or a program account, so the score treats the read as
+    a concentration signal, never as proof of insider control.
+    """
+    if not client.key or not pool.base_address:
+        return
+    payload = client.get(
+        f"/networks/{NETWORK}/tokens/{pool.base_address}/top_holders",
+        {"holders": 10},
+    )
+    if not payload:
+        return
+    holders = payload.get("data", {}).get("attributes", {}).get("holders", []) or []
+    pcts = [fnum(h.get("percentage")) for h in holders]
+    pcts = [p for p in pcts if p is not None]
+    if not pcts:
+        return
+    pool.holder_count_read = len(pcts)
+    pool.holder_top1 = pcts[0]
+    pool.holder_top10 = sum(pcts[:10])
+
+
 def token_info(client: CoinGeckoClient, token_address: str) -> dict | None:
     payload = client.get(f"/networks/{NETWORK}/tokens/{token_address}")
     if not payload:
@@ -382,6 +414,22 @@ def risk_flags(pool: Pool) -> tuple[list[str], float]:
         flags.append(f"HARD DROP — price down {abs(pool.pc_h24):.0f}% in 24h")
         penalty += 5
 
+    if pool.holder_top10 is not None:
+        if pool.holder_top10 >= 50:
+            flags.append(
+                f"CONCENTRATED HOLDERS — top 10 wallets hold {pool.holder_top10:.0f}% of supply"
+            )
+            penalty += 12
+        elif pool.holder_top10 >= 35:
+            flags.append(
+                f"HOLDER CONCENTRATION — top 10 wallets hold {pool.holder_top10:.0f}% of supply"
+            )
+            penalty += 6
+
+    if pool.holder_top1 is not None and pool.holder_top1 >= 25:
+        flags.append(f"WHALE WALLET — one wallet holds {pool.holder_top1:.0f}% of supply")
+        penalty += 8
+
     return flags, penalty
 
 
@@ -437,8 +485,12 @@ def score_pool(pool: Pool) -> None:
 # Sweep
 # --------------------------------------------------------------------------
 
-def fetch_pool_list(client: CoinGeckoClient, path: str) -> tuple[list[Pool], int]:
-    payload = client.get(path, {"include": "base_token,quote_token,dex", "page": 1})
+def fetch_pool_list(client: CoinGeckoClient, path: str,
+                    extra_params: dict | None = None) -> tuple[list[Pool], int]:
+    params = {"include": "base_token,quote_token,dex", "page": 1}
+    if extra_params:
+        params.update(extra_params)
+    payload = client.get(path, params)
     if not payload:
         return [], 0
     included = index_included(payload)
@@ -448,14 +500,29 @@ def fetch_pool_list(client: CoinGeckoClient, path: str) -> tuple[list[Pool], int
 
 def sweep(client: CoinGeckoClient) -> tuple[dict[str, Pool], dict[str, int]]:
     sources = {
-        "trending": f"/networks/{NETWORK}/trending_pools",
-        "top volume": f"/networks/{NETWORK}/pools?sort=h24_volume_usd_desc",
-        "new pools": f"/networks/{NETWORK}/new_pools",
+        "trending": (f"/networks/{NETWORK}/trending_pools", None),
+        "top volume": (f"/networks/{NETWORK}/pools?sort=h24_volume_usd_desc", None),
+        "new pools": (f"/networks/{NETWORK}/new_pools", None),
     }
+    if client.key:
+        # Megafilter is Analyst plan and above. On keyed runs it adds a
+        # fourth source: every Solana pool already above the radar's own
+        # floors, not just the trending, top and new lists, so active
+        # pools those lists miss still get scored. The filters are the
+        # radar's floors only; judging quality stays the radar's job.
+        sources["megafilter"] = (
+            "/pools/megafilter",
+            {
+                "networks": NETWORK,
+                "reserve_in_usd_min": 5_000,
+                "h24_volume_usd_min": 1_000,
+                "sort": "h24_volume_usd_desc",
+            },
+        )
     universe: dict[str, Pool] = {}
     counts: dict[str, int] = {}
-    for label, path in sources.items():
-        pools, n = fetch_pool_list(client, path)
+    for label, (path, extra) in sources.items():
+        pools, n = fetch_pool_list(client, path, extra)
         counts[label] = n
         log(f"swept {label}: {n} pools")
         for p in pools:
@@ -491,6 +558,11 @@ def candidate_block(rank: int, p: Pool) -> list[str]:
             f"({fmt_int(p.buys)} buys / {fmt_int(p.sells)} sells)"
         )
     lines.append(f"Unique traders 24h: {fmt_int(p.unique_traders)}")
+    if p.holder_top10 is not None:
+        lines.append(
+            f"Holders: top wallet {p.holder_top1:.1f}% of supply, top 10 hold "
+            f"{p.holder_top10:.1f}% (CoinGecko top-holders read)"
+        )
     age = p.age_hours
     if age is not None:
         lines.append(f"Pool age: {age:.0f} hours")
@@ -576,7 +648,8 @@ def render_brief(scored: list[Pool], counts: dict[str, int], universe_size: int,
     out.append("Activity: up to 20. Unique 24h traders on a log scale, adjusted")
     out.append("  down when flow is one-sided.")
     out.append("Risk penalties: thin liquidity, brand-new pool, one-sided flow,")
-    out.append("  volume dwarfing liquidity, few traders, hard drops.")
+    out.append("  volume dwarfing liquidity, few traders, hard drops, and holder")
+    out.append("  concentration on keyed runs (top-10 wallets' share of supply).")
     out.append("Every candidate prints its inputs and its flags. Nothing is hidden.")
 
     out += section("DATA NOTES AND LIMITS")
@@ -584,6 +657,9 @@ def render_brief(scored: list[Pool], counts: dict[str, int], universe_size: int,
     out.append(f"API hosts that served this run: {hosts}")
     if client.key:
         out.append("Access mode: API key from environment (COINGECKO_API_KEY).")
+        out.append("Keyed runs add a fourth sweep source, the megafilter endpoint")
+        out.append("  (Analyst plan), filtered only to the radar's own floors:")
+        out.append("  Solana pools with at least $5,000 reserve and $1,000 of 24h volume.")
     else:
         out.append("Access mode: keyless. api.coingecko.com requires a key for these")
         out.append("  onchain endpoints, so the same CoinGecko onchain dataset was read")
@@ -592,8 +668,16 @@ def render_brief(scored: list[Pool], counts: dict[str, int], universe_size: int,
     for note in client.notes:
         out.append(f"Note: {note}")
     out.append("Recent-trades flow uses the latest 300 trades per finalist pool.")
-    out.append("Holder concentration is not scored: the keyless tier does not")
-    out.append("  expose a reliable top-holder read for every token.")
+    if client.key:
+        out.append("Holder concentration: the top 6 finalists were read against")
+        out.append("  CoinGecko's top-holders endpoint (Analyst plan, Beta data).")
+        out.append("  Percentages are shares of total supply as returned. The largest")
+        out.append("  holder can be the pool itself or a program account, so read the")
+        out.append("  figures as a concentration signal, not proof of insider control.")
+    else:
+        out.append("Holder concentration is not scored in keyless mode: the")
+        out.append("  top-holders endpoint needs an Analyst-plan API key.")
+        out.append("  Set COINGECKO_API_KEY to enable it.")
     out.append("")
     out.append("This brief is market monitoring, not financial advice.")
     out.append("Scores rank attention. They are not buy signals and promise nothing.")
@@ -639,7 +723,13 @@ def main() -> int:
     finalists = floors[:6]
     for p in finalists:
         enrich_trades(client, p)
+        enrich_holders(client, p)
         log(f"trades enriched: {p.name}")
+    # Holder reads can change a finalist's penalty, so re-score and
+    # re-sort before the brief ranks anyone.
+    for p in finalists:
+        score_pool(p)
+    floors.sort(key=lambda p: p.score, reverse=True)
 
     # Cross-check the top candidate's token supply against Solana RPC.
     cross = None
